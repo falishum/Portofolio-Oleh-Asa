@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✶</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-abyss: #070b14;
+      --bg-dusk: #101829;
+      --bg-panel: rgba(16, 24, 41, 0.88);
+      --bg-elevated: #18233a;
+      --border-subtle: rgba(201, 138, 91, 0.24);
+      --border-bright: rgba(226, 168, 122, 0.58);
+
+      --text-parchment: #e7e1d6;
+      --text-secondary: #b5becb;
+      --text-muted: #7f8b9e;
+
+      --accent-amber: #c78656;
+      --accent-glow: #e4ab7e;
+      --accent-indigo: #1e325c;
+
+      --font-display: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+      --font-serif: "Lora", "EB Garamond", Georgia, serif;
+      --font-ui: "Inter", "Lora", Georgia, serif;
+
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-abyss);
+      color: var(--text-parchment);
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #142038 0%, var(--bg-abyss) 72%);
+      color: var(--text-parchment);
+      line-height: 1.8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-glow);
+      text-decoration: none;
+      transition: color 0.3s var(--ease-smooth), opacity 0.3s var(--ease-smooth);
+    }
+
+    a:hover {
+      color: #f4cba8;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 2.25rem;
+      background: rgba(7, 11, 20, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 138, 91, 0.16);
+      transition: background 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
+    }
+
+    .navbar.scrolled {
+      background: rgba(7, 11, 20, 0.92);
+      border-bottom-color: var(--border-subtle);
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-parchment);
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .brand-mark span {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.2rem;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-glow);
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-parchment);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .audio-btn {
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--text-parchment);
+      background: rgba(24, 35, 58, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.3s var(--ease-smooth), border-color 0.3s var(--ease-smooth), background 0.3s var(--ease-smooth);
+    }
+
+    .audio-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-bright);
+      background: rgba(34, 49, 80, 0.95);
+    }
+
+    .section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      padding: 6.5rem 2.25rem 5rem;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 3;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1.15rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      color: var(--text-parchment);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-smooth), transform 0.85s var(--ease-smooth);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #beranda {
+      display: flex;
+      align-items: center;
+      padding-top: 7.5rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.58) contrast(1.06) saturate(0.82);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(7, 11, 20, 0.78) 0%,
+        rgba(10, 17, 32, 0.56) 55%,
+        rgba(7, 11, 20, 0.82) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bat-hero {
+      position: absolute;
+      top: -48px;
+      right: -95px;
+      width: clamp(360px, 46vw, 650px);
+      height: auto;
+      opacity: 0.24;
+      filter: invert(0.88) sepia(0.22) hue-rotate(335deg) brightness(0.95)
+        drop-shadow(0 10px 24px rgba(0, 0, 0, 0.75));
+      transform: rotate(-10deg);
+      animation: batWingDrift 7s ease-in-out infinite;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes batWingDrift {
+      0%, 100% {
+        transform: rotate(-10deg) translateY(0px) scale(1);
+      }
+      50% {
+        transform: rotate(-7deg) translateY(-10px) scale(1.02);
+      }
+    }
+
+    .hero-content {
+      max-width: 720px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-greeting {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      color: var(--text-parchment);
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subcopy {
+      font-family: var(--font-serif);
+      font-size: clamp(0.96rem, 1.25vw, 1.12rem);
+      line-height: 1.9;
+      color: var(--text-secondary);
+      max-width: 62ch;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.8);
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-gothic {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-bright);
+      background: rgba(19, 27, 46, 0.78);
+      color: var(--text-parchment);
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-smooth), background 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth);
+    }
+
+    .btn-gothic:hover {
+      transform: translateY(-3px);
+      background: rgba(199, 134, 86, 0.22);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    #tentang-asa {
+      background: linear-gradient(180deg, var(--bg-abyss) 0%, #0d1526 50%, var(--bg-abyss) 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 350px) 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .portrait-frame {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.7s var(--ease-smooth);
+    }
+
+    .portrait-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .portrait-meta {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .portrait-meta div {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.28rem 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .portrait-meta div:last-child {
+      border-bottom: none;
+    }
+
+    .portrait-meta strong {
+      color: var(--accent-glow);
+      font-weight: 500;
+    }
+
+    .about-prose p {
+      margin-bottom: 1.25rem;
+      font-size: 1.03rem;
+      color: var(--text-parchment);
+      text-align: justify;
+    }
+
+    .distopia-callout {
+      margin-top: 1.75rem;
+      padding: 1.35rem 1.6rem;
+      background: linear-gradient(120deg, rgba(24, 35, 58, 0.9), rgba(14, 21, 37, 0.92));
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .distopia-callout p {
+      margin-bottom: 0.65rem;
+      text-align: left !important;
+    }
+
+    .distopia-link {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border-bright);
+      padding-bottom: 2px;
+    }
+
+    #media-dikonsumsi {
+      background: var(--bg-abyss);
+    }
+
+    .media-segment {
+      margin-bottom: 3.5rem;
+    }
+
+    .media-segment:last-child {
+      margin-bottom: 0;
+    }
+
+    .segment-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--accent-glow);
+      margin-bottom: 0.4rem;
+    }
+
+    .segment-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.4rem;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .media-card {
+      background: var(--bg-dusk);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition:
+        transform 0.38s var(--ease-smooth),
+        box-shadow 0.38s var(--ease-smooth),
+        border-color 0.38s var(--ease-smooth);
+      position: relative;
+    }
+
+    .media-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 22px 38px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--border-bright);
+      border-color: var(--border-bright);
+      z-index: 10;
+    }
+
+    .media-card-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-elevated);
+    }
+
+    .media-card.album-card .media-card-thumb {
+      aspect-ratio: 1 / 1;
+    }
+
+    .media-card-caption {
+      padding: 0.75rem 0.85rem;
+    }
+
+    .media-card-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-parchment);
+      margin-bottom: 0.2rem;
+    }
+
+    .media-card-sub {
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .media-spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(5, 8, 15, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease-smooth);
+    }
+
+    .media-spotlight.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .spotlight-box {
+      width: 100%;
+      max-width: 980px;
+      background: var(--bg-dusk);
+      border: 1px solid var(--border-bright);
+      border-radius: 10px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: minmax(240px, 360px) 1fr;
+      gap: 2.2rem;
+      align-items: center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      position: relative;
+      transform: translateX(-24px);
+      transition: transform 0.45s var(--ease-smooth);
+    }
+
+    .media-spotlight.open .spotlight-box {
+      transform: translateX(0);
+    }
+
+    .spotlight-visual img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      display: block;
+    }
+
+    .spotlight-info h3 {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 500;
+      color: var(--text-parchment);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .spotlight-badge {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 1.1rem;
+    }
+
+    .spotlight-meta {
+      list-style: none;
+      margin-bottom: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.75rem 0;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+    }
+
+    .spotlight-meta li {
+      padding: 0.25rem 0;
+      color: var(--text-secondary);
+    }
+
+    .spotlight-meta strong {
+      color: var(--accent-glow);
+      font-weight: 500;
+    }
+
+    .spotlight-desc {
+      font-size: 0.98rem;
+      color: var(--text-parchment);
+      line-height: 1.75;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-parchment);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+    }
+
+    .close-btn:hover {
+      background: rgba(199, 134, 86, 0.28);
+      transform: rotate(90deg);
+    }
+
+    #portofolio {
+      background: linear-gradient(180deg, var(--bg-abyss) 0%, #0d1526 50%, var(--bg-abyss) 100%);
+    }
+
+    .canvas-group {
+      margin-bottom: 3.5rem;
+    }
+
+    .canvas-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .canvas-heading {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--accent-glow);
+      margin-bottom: 0.35rem;
+    }
+
+    .canvas-sub {
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .pinterest-masonry {
+      column-count: 3;
+      column-gap: 1.35rem;
+    }
+
+    .writing-pin {
+      break-inside: avoid;
+      margin-bottom: 1.35rem;
+      background: var(--bg-dusk);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition:
+        transform 0.38s var(--ease-smooth),
+        box-shadow 0.38s var(--ease-smooth),
+        border-color 0.38s var(--ease-smooth);
+    }
+
+    .writing-pin:hover {
+      transform: translateY(-9px) scale(1.02);
+      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border-bright);
+      border-color: var(--border-bright);
+    }
+
+    .writing-pin img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .writing-pin-footer {
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .writing-reader {
+      position: fixed;
+      inset: 0;
+      z-index: 1150;
+      background: rgba(5, 8, 15, 0.9);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease-smooth);
+    }
+
+    .writing-reader.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .reader-center-card {
+      position: relative;
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-dusk);
+      border: 1px solid var(--border-bright);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85);
+      transform: scale(0.95);
+      transition: transform 0.4s var(--ease-smooth);
+    }
+
+    .writing-reader.open .reader-center-card {
+      transform: scale(1);
+    }
+
+    .reader-center-card img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      margin: 0 auto 1rem;
+      display: block;
+    }
+
+    .reader-caption {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--text-parchment);
+    }
+
+    #kontak {
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .contact-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.58) contrast(1.05) saturate(0.8);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .contact-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 11, 20, 0.82) 0%,
+        rgba(12, 20, 38, 0.72) 55%,
+        rgba(7, 11, 20, 0.9) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .bat-contact {
+      position: absolute;
+      bottom: -24px;
+      right: 2%;
+      width: clamp(240px, 28vw, 390px);
+      height: auto;
+      opacity: 0.28;
+      filter: invert(0.88) sepia(0.25) hue-rotate(335deg) brightness(0.95)
+        drop-shadow(0 8px 20px rgba(0, 0, 0, 0.75));
+      transform: scaleX(-1) rotate(8deg);
+      animation: batContactFloat 6s ease-in-out infinite;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes batContactFloat {
+      0%, 100% {
+        transform: scaleX(-1) rotate(8deg) translateY(0);
+      }
+      50% {
+        transform: scaleX(-1) rotate(12deg) translateY(-12px);
+      }
+    }
+
+    .contact-box {
+      max-width: 740px;
+      background: rgba(11, 18, 33, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 2.5rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .contact-opening {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--text-parchment);
+      margin-bottom: 2rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-item a {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 1.2rem;
+      border-radius: 6px;
+      background: rgba(24, 35, 58, 0.78);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.35s var(--ease-smooth), border-color 0.35s var(--ease-smooth), background 0.35s var(--ease-smooth);
+    }
+
+    .contact-item a:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+      background: rgba(31, 46, 76, 0.92);
+    }
+
+    .contact-platform {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-handle {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--text-parchment);
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-abyss);
+      border-top: 1px solid rgba(201, 138, 91, 0.14);
+    }
+
+    @media (max-width: 900px) {
+      .about-grid,
+      .spotlight-box {
+        grid-template-columns: 1fr;
+      }
+
+      .pinterest-masonry {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.75rem 1.1rem;
+      }
+
+      .nav-links {
+        gap: 0.75rem;
+      }
+
+      .nav-links a {
+        font-size: 0.72rem;
+      }
+
+      .section {
+        padding: 5.8rem 1.15rem 4rem;
+      }
+
+      .pinterest-masonry {
+        column-count: 1;
+      }
+
+      .contact-box {
+        padding: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="D:\Portofolio Oleh Asa\01. Beranda\Matahari Tenggelam - Hindia.mp3" type="audio/mpeg" />
+  </audio>
+
+  <header class="navbar" id="navbar">
+    <a href="#beranda" class="brand-mark">
+      ASA <span>DISTOPIA</span>
+    </a>
+
+    <nav aria-label="Navigasi Utama">
+      <ul class="nav-links">
+        <li><a href="#beranda" class="nav-link active">Mukadimah</a></li>
+        <li><a href="#tentang-asa" class="nav-link">Perkenalan</a></li>
+        <li><a href="#media-dikonsumsi" class="nav-link">Media</a></li>
+        <li><a href="#portofolio" class="nav-link">Galeri</a></li>
+        <li><a href="#kontak" class="nav-link">Narahubung</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="audio-btn" id="music-toggle" title="Putar / Jeda Matahari Tenggelam — Hindia">
+      <span id="music-icon">♪</span>
+      <span id="music-label">Matahari Tenggelam</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="beranda" class="section">
+      <img
+        src="D:\Portofolio Oleh Asa\01. Beranda\Latar.jpg"
+        alt="Latar halaman beranda Falisha Arraya"
+        class="hero-bg"
+      />
+      <div class="hero-scrim"></div>
+
+      <img
+        src="D:\Portofolio Oleh Asa\01. Beranda\Ilustrasi Artline Kelelawar.svg"
+        alt="Ilustrasi artline kelelawar terbang mengepakkan sayap"
+        class="bat-hero"
+      />
+
+      <div class="container">
+        <div class="hero-content reveal">
+          <h1 class="hero-greeting">Selamat datang di ujung lidah beracun dunia.</h1>
+          <p class="hero-subcopy">
+            Manakala cahaya pergi dan tak ada seorang pun yang selamat, lantas tewaslah engkau oleh juta-juta derai kemurkaan yang kian mengabu. Terlempar seiring racaumu melampau kisruh.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#tentang-asa" class="btn-gothic">Masuk ke Dunia Asa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang-asa" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Bagian I</span>
+          <h2 class="section-title">Perihal Asa</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="portrait-frame">
+              <img
+                src="D:\Portofolio Oleh Asa\02. Tentang Saya\Potret Diri.jpg"
+                alt="Potret diri Falisha Arraya (Asa)"
+              />
+            </div>
+            <div class="portrait-meta">
+              <div><span>Golongan Darah</span><strong>O</strong></div>
+              <div><span>Tinggi Badan</span><strong>170 cm</strong></div>
+              <div><span>Berat Badan</span><strong>62 kg</strong></div>
+              <div><span>Warna Mata</span><strong>Hitam</strong></div>
+            </div>
+          </div>
+
+          <div class="about-prose reveal">
+            <p>
+              Aku bergerak dengan moniker Falisha Arraya dan biasa disapa sebagai Asa. Pemilihan nama panggilan ini—yang bukanlah panggilan rumah maupun panggilan kecilku—turut kusertai makna serta harapan tersendiri. Kata <em>“asa”</em> berarti harapan atau kebahagiaan, dan aku ingin menjadi seseorang yang mampu menghadirkan rasa tersebut, meski jalannya sering kali tidak seperti yang dibayangkan banyak orang. Seperti turut berduka cita, merayakan, serta menemani seseorang yang tengah larut dalam susah hati.
+            </p>
+            <p>
+              Aku lahir pada 7 Februari 2006, yang membuatku memiliki zodiak Aquarius. Jika harus memilih satu warna, biru gelap adalah representasi kesenanganku dalam memandang serta mencerna kepiluan dari sudut pandang yang ... <em>setidaknya</em>, menurutku, terasa jauh lebih teduh, indah, dan <em>aman</em>.
+            </p>
+            <p>
+              Kecintaanku pada membaca tumbuh sejak taman kanak-kanak, lalu berlanjut menjadi hobi menulis sejak kelas dua sekolah menengah pertama. Pada tahun 2022, aku mulai menulis untuk publik secara nirbiaya, sebelum akhirnya membuka jasa menulis dan mengolah kata (<em>wording</em>) secara indie setahun kemudian. Di rentang waktu yang sama, aku sempat menjadi admin sekaligus <em>intern wordsmith</em> di beberapa penyedia jasa menulis di Telegram.
+            </p>
+
+            <div class="distopia-callout">
+              <p>
+                Dan kemuncaknya, di bulan Februari tahun 2025, aku mematenkan perjalanan olah kataku ini. Menjamah khalayak yang lebih luas dengan membuka toko milikku sendiri, Distopia.
+              </p>
+              <a
+                href="https://t.me/dlistopia"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="distopia-link"
+              >
+                Berkenan mengunjunginya sejenak?
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="media-dikonsumsi" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Bagian II</span>
+          <h2 class="section-title">Perihal-perihal yang Asa Konsumsi</h2>
+        </header>
+
+        <div class="media-segment reveal">
+          <h3 class="segment-title">Sinema</h3>
+          <p class="segment-desc">
+            Ragam klise karya orang-orang yang piawai memantik kembali rancak napasku.
+          </p>
+          <div class="media-grid" id="grid-film"></div>
+        </div>
+
+        <div class="media-segment reveal">
+          <h3 class="segment-title">Musik</h3>
+          <p class="segment-desc">
+            Rekaman-rekaman yang mengawani perenunganku, kepiluanku, dan daya ciptaku.
+          </p>
+          <div class="media-grid" id="grid-album"></div>
+        </div>
+
+        <div class="media-segment reveal">
+          <h3 class="segment-title">Figur</h3>
+          <p class="segment-desc">
+            Sosok-sosok yang menjadi inspirasi dan membentuk kepekaan artistikku.
+          </p>
+          <div class="media-grid" id="grid-artis"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="media-spotlight" id="media-spotlight" aria-modal="true" role="dialog" aria-labelledby="spotlight-title">
+      <div class="spotlight-box">
+        <button type="button" class="close-btn" id="close-spotlight" aria-label="Tutup profil media">&times;</button>
+        <div class="spotlight-visual">
+          <img id="spotlight-img" src="" alt="" />
+        </div>
+        <div class="spotlight-info">
+          <span class="spotlight-badge" id="spotlight-category"></span>
+          <h3 id="spotlight-title"></h3>
+          <ul class="spotlight-meta" id="spotlight-meta"></ul>
+          <p class="spotlight-desc" id="spotlight-desc"></p>
+        </div>
+      </div>
+    </aside>
+
+    <section id="portofolio" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Bagian III</span>
+          <h2 class="section-title">Perihal-perihal yang Asa Produksi</h2>
+        </header>
+
+        <div class="canvas-group reveal">
+          <h3 class="canvas-heading">Kunjungi @aqkad di Telegram untuk melihat lebih banyak.</h3>
+          <p class="canvas-sub">
+            (n). Semua nama pelanggan/pengirim telah dianonimisasi dan diganti menjadi monikerku. Klik untuk membuka tiap-tiap karya.
+          </p>
+          <div class="pinterest-masonry" id="masonry-horizontal"></div>
+        </div>
+
+        <div class="canvas-group reveal">
+          <h3 class="canvas-heading">Kunjungi @aqkad di Telegram untuk melihat lebih banyak.</h3>
+          <p class="canvas-sub">
+            (n). Semua nama pelanggan/pengirim telah dianonimisasi dan diganti menjadi monikerku. Klik untuk membuka tiap-tiap karya.
+          </p>
+          <div class="pinterest-masonry" id="masonry-vertical"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="writing-reader" id="writing-reader" aria-modal="true" role="dialog" aria-labelledby="reader-title">
+      <div class="reader-center-card">
+        <button type="button" class="close-btn" id="close-reader" aria-label="Tutup tampilan baca">&times;</button>
+        <img id="reader-img" src="" alt="" />
+        <p class="reader-caption" id="reader-title"></p>
+      </div>
+    </aside>
+
+    <section id="kontak" class="section">
+      <img
+        src="D:\Portofolio Oleh Asa\05. Kontak\Latar.jpg"
+        alt="Latar halaman kontak Falisha Arraya"
+        class="contact-bg"
+      />
+      <div class="contact-scrim"></div>
+
+      <img
+        src="D:\Portofolio Oleh Asa\05. Kontak\Ilustrasi Artline Kelelawar.svg"
+        alt="Ilustrasi kelelawar di halaman kontak"
+        class="bat-contact"
+      />
+
+      <div class="container">
+        <div class="contact-box reveal">
+          <p class="contact-opening">
+            Barangkali masih dirundung ragu, sudikah kau untuk menaut seutas temu?
+          </p>
+
+          <ul class="contact-list">
+            <li class="contact-item">
+              <a href="mailto:falishaarraya@gmail.com">
+                <span class="contact-platform">Surel</span>
+                <span class="contact-handle">falishaarraya@gmail.com</span>
+              </a>
+            </li>
+            <li class="contact-item">
+              <a href="https://instagram.com/falishvm" target="_blank" rel="noopener noreferrer">
+                <span class="contact-platform">Instagram</span>
+                <span class="contact-handle">@falishvm</span>
+              </a>
+            </li>
+            <li class="contact-item">
+              <a href="https://t.me/dlistopia" target="_blank" rel="noopener noreferrer">
+                <span class="contact-platform">Telegram</span>
+                <span class="contact-handle">@dlistopia</span>
+              </a>
+            </li>
+            <li class="contact-item">
+              <a href="https://discord.com/users/asananranum" target="_blank" rel="noopener noreferrer">
+                <span class="contact-platform">Discord</span>
+                <span class="contact-handle">@asananranum</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Dalam nama kasih, Asa &copy; 2026. Semua hak cipta dilindungi.
+  </footer>
+
+  <script>
+    const BASE_DIR = "D:\\00. Kuliah Asa\\02. Tugas\\05. Pemrograman Berbasis Web\\00. Portofolio";
+
+    const MEDIA_ITEMS = {
+      film: [
+        {
+          title: "Para Perasuk",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\Para Perasuk (2026).webp`,
+          year: "2026",
+          creator: "Wregas Bhanuteja",
+          role: "Sutradara / Penulis",
+          notes: "Sebuah film drama-fantasi/okultisme Indonesia yang memperkaya nuansa mistis dan simbolisme tubuh."
+        },
+        {
+          title: "Sore, Istri dari Masa Depan",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\Sore, Istri dari Masa Depan (2025).webp`,
+          year: "2025",
+          creator: "Yandy Laurens",
+          role: "Sutradara / Penulis",
+          notes: "Mengisahkan waktu, kehilangan, dan afeksi lintas masa yang hangat menyentuh sisi melankolia."
+        },
+        {
+          title: "Refrain",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\Refrain (2013).webp`,
+          year: "2013",
+          creator: "Fajar Nugros",
+          role: "Sutradara",
+          notes: "Sebuah drama romansa remaja yang lekat dengan nuansa kenangan, persahabatan, serta jarak emosional."
+        },
+        {
+          title: "3 Hari untuk Selamanya",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\3 Hari untuk Selamanya (2007).webp`,
+          year: "2007",
+          creator: "Riri Riza",
+          role: "Sutradara",
+          notes: "Mengisahkan perjalanan darat lintas kota dengan dialog jujur dan dinamika batin yang membumi."
+        },
+        {
+          title: "The Silence of the Lambs",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\The Silence of the Lambs (1991).webp`,
+          year: "1991",
+          creator: "Jonathan Demme",
+          role: "Sutradara",
+          notes: "Sebuah thriller psikologis klasik dengan ketegangan sunyi, kecerdasan verbal, dan atmosfer gelap."
+        },
+        {
+          title: "Janji Joni",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\Janji Joni (2005).webp`,
+          year: "2005",
+          creator: "Joko Anwar",
+          role: "Sutradara",
+          notes: "Sebuah komedi-drama bernapas sinema klasik tentang dedikasi, malam kota, dan janji yang ditepati."
+        },
+        {
+          title: "Buffalo '66",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\Buffalo '66 (1998).webp`,
+          year: "1998",
+          creator: "Vincent Gallo",
+          role: "Sutradara / Penulis / Pemeran Utama",
+          notes: "Estetika indie yang sunyi, canggung, dan pilu, di mana semua itu mampu membentuk ketertarikan pada kerapuhan karakter."
+        },
+        {
+          title: "Selamat Pagi, Malam",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\Selamat Pagi, Malam (2014).webp`,
+          year: "2014",
+          creator: "Lucky Kuswandi",
+          role: "Sutradara",
+          notes: "Mengabadikan potret malam Jakarta dan relasi manusia yang hening, reflektif, serta penuh lapisan emosi."
+        },
+        {
+          title: "Ada Apa dengan Cinta?",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\Ada Apa dengan Cinta (2002).webp`,
+          year: "2002",
+          creator: "Rudi Soedjarwo",
+          role: "Sutradara",
+          notes: "Sebuah karya film ikonik yang menautkan puisi, sastra, dan kerinduan remaja ke dalam memori kolektif."
+        },
+        {
+          title: "Eiffel... I'm in Love",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Poster Film\\Eiffel... I'm in Love (2003).webp`,
+          year: "2003",
+          creator: "Nasri Cheppy",
+          role: "Sutradara",
+          notes: "Salah satu roman klasik awal 2000-an yang menghadirkan kontras antara hangat dan dinginnya emosi."
+        }
+      ],
+      album: [
+        {
+          title: "Lagipula Hidup akan Berakhir",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Lagipula Hidup akan Berakhir (2023).jpeg`,
+          year: "2023",
+          creator: "Hindia",
+          role: "Album",
+          notes: "Album ganda yang menjadi rujukan palet warna laman ini, yang mengajariku cara berdamai dengan fananya kehidupan."
+        },
+        {
+          title: "Hail to the Thief",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Hail to the Thief (2003).jpeg`,
+          year: "2003",
+          creator: "Radiohead",
+          role: "Album",
+          notes: "Menampilkan lapisan-lapisan instrumen yang mengiringi lirik-lirik retoris yang tajam memotret keresahan zaman."
+        },
+        {
+          title: "Hari yang Cerah...",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Hari yang Cerah (2007).jpeg`,
+          year: "2007",
+          creator: "Peterpan",
+          role: "Album",
+          notes: "Adalah kumpulan kidung dengan lirik puitis dan melodi yang melekat kuat dalam ingatanku semenjak belia."
+        },
+        {
+          title: "Pandawa Lima",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Pandawa Lima (1997).jpeg`,
+          year: "1997",
+          creator: "Dewa 19",
+          role: "Album",
+          notes: "Komposisi megah klasik-modern dan lirik penuh perenungannya membuat selera musikku terasa lebih kaya."
+        },
+        {
+          title: "GREENGREEN",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\GREENGREEN (2026).jpeg`,
+          year: "2026",
+          creator: "CORTIS",
+          role: "Album",
+          notes: "Inilah bagian dari eksplorasi musik dan energi kreatif yang menginspirasi, memberikan napas baru."
+        },
+        {
+          title: "Kid A",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Kid A (2000).jpeg`,
+          year: "2000",
+          creator: "Radiohead",
+          role: "Album",
+          notes: "Aku kagum dengan eksperimentasi bunyi atmosferik dan alienasi yang membuka cakrawala baru dalam dunia musikku."
+        },
+        {
+          title: "OK Computer",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\OK Computer (1997).jpeg`,
+          year: "1997",
+          creator: "Radiohead",
+          role: "Album",
+          notes: "Salah satu album bersejarah bertema keterasingan modern, teknologi, dan melankolia yang arsitektural."
+        },
+        {
+          title: "Color Outside the Lines",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Color Outside the Lines (2025).jpeg`,
+          year: "2025",
+          creator: "CORTIS",
+          role: "Album",
+          notes: "Salah satu rilisan yang menemani dan memberikan warna pada lanskap mendengarkan di masa-masa beratku."
+        },
+        {
+          title: "Siamese Dream",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Siamese Dream (1993).jpeg`,
+          year: "1993",
+          creator: "The Smashing Pumpkins",
+          role: "Album",
+          notes: "Manakala dinding distorsi gitar berpadu kelembutan lirik tentang luka, nostalgia, dan harapan."
+        },
+        {
+          title: "Bintang di Surga",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Bintang di Surga (2004).jpeg`,
+          year: "2004",
+          creator: "Peterpan",
+          role: "Album",
+          notes: "Salah satu album paling berpengaruh di mana aku belajar memilah diksi melalui lagu-lagunya."
+        },
+        {
+          title: "Seperti Seharusnya",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Seperti Seharusnya (2012).jpeg`,
+          year: "2012",
+          creator: "NOAH",
+          role: "Album",
+          notes: "Babak lanjutan pasca-Peterpan yang menurutku masih mempertahankan kedalaman lirik dan aransemen."
+        },
+        {
+          title: "Teriakan Bocah",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Teriakan Bocah (2015).jpeg`,
+          year: "2015",
+          creator: "Kelompok Penerbang Roket",
+          role: "Album",
+          notes: "Representasi suara jujur, lantang, dan emosional di ranah musik independen. Sangat mewakiliku."
+        },
+        {
+          title: "Taman Langit",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Taman Langit (2003).jpeg`,
+          year: "2003",
+          creator: "Peterpan",
+          role: "Album",
+          notes: "Album penuh yang menandai era keemasan lirik-lirik puitis. Salah satu bahanku belajar menulis"
+        },
+        {
+          title: "Second Chance",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Second Chance (2014).jpeg`,
+          year: "2014",
+          creator: "NOAH",
+          role: "Album",
+          notes: "Rangkaian lagu dan aransemen ulang penuh kenangan serta keteguhan."
+        },
+        {
+          title: "Miasma Tahun Asu",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Sampul Album\\Miasma Tahun Asu (2020).jpeg`,
+          year: "2020",
+          creator: "BAPAK.",
+          role: "Album",
+          notes: "Aku sangat suka nuansa gelap, pekat, dan tajam yang selaras dengan ketertarikan pada sisi sunyinya."
+        }
+      ],
+      artis: [
+        {
+          title: "Peterpan (Kini NOAH)",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Foto Artis\\Peterpan.png`,
+          year: "2000—2006",
+          creator: "Musica Studio's",
+          role: "Grup Musik",
+          notes: "Salah satu inspirasi terbesar dalam merangkai diksi menjadi sebuah kalimat dan karangan yang ekspresif."
+        },
+        {
+          title: "Radiohead",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Foto Artis\\Radiohead.png`,
+          year: "1992—Sekarang",
+          creator: "EMI",
+          role: "Grup Musik",
+          notes: "Keberanian mereka untuk mengeksplorasi bunyi, tekstur, dan atmosfer dalam lagu-lagu mereka turut mengembangkan perasaan dan imajinasi."
+        },
+        {
+          title: "CORTIS",
+          file: `${BASE_DIR}\\03. Media Dikonsumsi\\Foto Artis\\CORTIS.png`,
+          year: "2025—Sekarang",
+          creator: "BigHit Music",
+          role: "Grup Musik",
+          notes: "Dinamika performa, karakter, dan energi kreatif yang mereka hadirkan mendorongku untuk terus berkreasi."
+        }
+      ]
+    };
+
+    const HORIZONTAL_FILES = [
+      "(01).png", "(02).png", "(03).png", "(04).png", "(05).png",
+      "(06).png", "(07).png", "(08).png", "(09).png", "(10).png",
+      "(11).png", "(12).png", "(13).png", "(14).png", "(15).png",
+      "(16).png", "(17).png", "(18).png", "(19).png", "(20).png",
+      "(21).png", "(22).png", "(23).png", "(24).png", "(25).png",
+      "(26).png", "(27).png", "(28).png", "(29).png", "(30).png",
+      "(31).png", "(32).png", "(33).png", "(34).png", "(35).png",
+      "(36).png", "(37).png", "(38).png", "(39).png", "(40).png",
+      "(41).png", "(42).png", "(43).png", "(44).png", "(45).png",
+      "(46).png", "(47).png", "(48).png", "(49).png", "(50).png"
+    ];
+
+    const VERTICAL_FILES = [
+      "(01).png", "(02).png", "(03).png", "(04).png", "(05).png",
+      "(06).png", "(07).png", "(08).png", "(09).png", "(10).png",
+      "(11).png", "(12).png", "(13).png", "(14).png", "(15).png",
+      "(16).png", "(17).png", "(18).png", "(19).png", "(20).png",
+      "(21).png", "(22).png", "(23).png", "(24).png", "(25).png",
+      "(26).png", "(27).png", "(28).png", "(29).png", "(30).png",
+      "(31).png", "(32).png", "(33).png", "(34).png", "(35).png",
+      "(36).png", "(37).png", "(38).png", "(39).png", "(40).png",
+      "(41).png", "(42).png", "(43).png", "(44).png", "(45).png",
+      "(46).png", "(47).png", "(48).png", "(49).png", "(50).png"
+    ];
+
+    const spotlight = document.getElementById("media-spotlight");
+    const spotlightImg = document.getElementById("spotlight-img");
+    const spotlightCat = document.getElementById("spotlight-category");
+    const spotlightTitle = document.getElementById("spotlight-title");
+    const spotlightMeta = document.getElementById("spotlight-meta");
+    const spotlightDesc = document.getElementById("spotlight-desc");
+
+    function openMediaSpotlight(item, categoryLabel) {
+      spotlightImg.src = item.file;
+      spotlightImg.alt = item.title;
+      spotlightCat.textContent = categoryLabel;
+      spotlightTitle.textContent = item.title;
+      spotlightMeta.innerHTML = `
+        <li><strong>Tahun:</strong> ${item.year}</li>
+        <li><strong>Sosok:</strong> ${item.creator}</li>
+        <li><strong>Keterangan:</strong> ${item.role}</li>
+      `;
+      spotlightDesc.textContent = item.notes;
+      spotlight.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderMediaGrid(containerId, items, categoryLabel, isAlbum = false) {
+      const grid = document.getElementById(containerId);
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = `media-card${isAlbum ? " album-card" : ""}`;
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <img src="${item.file}" alt="${item.title}" class="media-card-thumb" loading="lazy" />
+          <div class="media-card-caption">
+            <div class="media-card-title">${item.title}</div>
+            <div class="media-card-sub">${item.year} · ${item.creator}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => openMediaSpotlight(item, categoryLabel));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openMediaSpotlight(item, categoryLabel);
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    renderMediaGrid("grid-film", MEDIA_ITEMS.film, "Sinema");
+    renderMediaGrid("grid-album", MEDIA_ITEMS.album, "Musik", true);
+    renderMediaGrid("grid-artis", MEDIA_ITEMS.artis, "Figur");
+
+    document.getElementById("close-spotlight").addEventListener("click", () => {
+      spotlight.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+
+    spotlight.addEventListener("click", (e) => {
+      if (e.target === spotlight) {
+        spotlight.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    });
+
+    const reader = document.getElementById("writing-reader");
+    const readerImg = document.getElementById("reader-img");
+    const readerTitle = document.getElementById("reader-title");
+
+    function openWritingReader(filePath, label) {
+      readerImg.src = filePath;
+      readerImg.alt = label;
+      readerTitle.textContent = label;
+      reader.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderWritingMasonry(containerId, files, subFolder, canvasTag) {
+      const masonry = document.getElementById(containerId);
+      files.forEach((fileName) => {
+        const cleanTitle = fileName.replace(/\.png$/i, "");
+        const fullPath = `${BASE_DIR}\\04. Portofolio\\${subFolder}\\${fileName}`;
+        const pin = document.createElement("article");
+        pin.className = "writing-pin";
+        pin.tabIndex = 0;
+        pin.innerHTML = `
+          <img src="${fullPath}" alt="${cleanTitle}" loading="lazy" />
+          <div class="writing-pin-footer">
+            <span>${cleanTitle}</span>
+            <span>${canvasTag}</span>
+          </div>
+        `;
+        pin.addEventListener("click", () => openWritingReader(fullPath, `${cleanTitle} (${canvasTag})`));
+        pin.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openWritingReader(fullPath, `${cleanTitle} (${canvasTag})`);
+          }
+        });
+        masonry.appendChild(pin);
+      });
+    }
+
+    renderWritingMasonry("masonry-horizontal", HORIZONTAL_FILES, "Arsip Tulisan (Horizontal)", "✶");
+    renderWritingMasonry("masonry-vertical", VERTICAL_FILES, "Arsip Tulisan (Vertikal)", "✶");
+
+    document.getElementById("close-reader").addEventListener("click", () => {
+      reader.classList.remove("open");
+      document.body.style.overflow = "";
+    });
+
+    reader.addEventListener("click", (e) => {
+      if (e.target === reader) {
+        reader.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        spotlight.classList.remove("open");
+        reader.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+    });
+
+    const revealEls = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    const sections = document.querySelectorAll("section.section");
+    const navLinks = document.querySelectorAll(".nav-link");
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 30);
+
+        let currentId = "beranda";
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 160;
+          if (window.scrollY >= top) {
+            currentId = sec.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+        });
+      },
+      { passive: true }
+    );
+
+    const audioEl = document.getElementById("bg-music");
+    const musicToggle = document.getElementById("music-toggle");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+
+    function updateMusicUI(isPlaying) {
+      musicIcon.textContent = isPlaying ? "❚❚" : "♪";
+      musicLabel.textContent = isPlaying ? "Matahari Tenggelam" : "Matahari Tenggelam";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      audioEl.play().then(() => updateMusicUI(true)).catch(() => {
+        updateMusicUI(false);
+        const startOnFirstTouch = () => {
+          audioEl.play().then(() => updateMusicUI(true)).catch(() => {});
+          window.removeEventListener("pointerdown", startOnFirstTouch);
+        };
+        window.addEventListener("pointerdown", startOnFirstTouch, { once: true });
+      });
+    });
+
+    musicToggle.addEventListener("click", () => {
+      if (audioEl.paused) {
+        audioEl.play().then(() => updateMusicUI(true)).catch(() => {
+          window.open("https://open.spotify.com/track/0vPisMufQ5Ht1M5LaUlohP", "_blank", "noopener,noreferrer");
+        });
+      } else {
+        audioEl.pause();
+        updateMusicUI(false);
+      }
+    });
+  </script>
+</body>
+</html>
